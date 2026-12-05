@@ -130,7 +130,7 @@ function displayRoute(){
  const page=articles.find(el=>'#'+el.id===location.hash);
  if(!page){if(reader.open)reader.close();return;}
  for(const el of articles)el.hidden=el!==page;
- select('#dialogLabel').textContent=page.id==='toan-van'?'Triết lý kiến trúc':'Pavilion Tre';
+ select('#dialogLabel').textContent=page.id==='toan-van'?'Triết lý kiến trúc':page.querySelector('h2')?.textContent || 'Hồ sơ';
  if(!reader.open){reader.showModal();reader.scrollTop=0;closeReader.focus({preventScroll:true});}
 }
 document.addEventListener('click',e=>{
